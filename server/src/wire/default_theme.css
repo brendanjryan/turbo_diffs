@@ -1,0 +1,48 @@
+/* Default turbo wire theme: GitHub-light + GitHub-dark (system) — matches client GITHUB_SEMANTIC_PALETTE. */
+:host {
+    --td-kw: #D73A49;
+    --td-str: #032F62;
+    --td-cmt: #6A737D;
+    --td-fn: #6F42C1;
+    --td-type: #6F42C1;
+    --td-num: #005CC5;
+    --td-op: #D73A49;
+    --td-punct: #24292E;
+    --td-var: #E36209;
+}
+@media (prefers-color-scheme: dark) {
+    :host {
+        --td-kw: #F97583;
+        --td-str: #9ECBFF;
+        --td-cmt: #6A737D;
+        --td-fn: #B392F0;
+        --td-type: #B392F0;
+        --td-num: #79B8FF;
+        --td-op: #F97583;
+        --td-punct: #E1E4E8;
+        --td-plain: #E1E4E8;
+        --td-var: #FFAB70;
+    }
+}
+div[data-line] { color: var(--td-plain, #24292E); }
+.td-kw { color: var(--td-kw); }
+.td-str { color: var(--td-str); }
+.td-cmt { color: var(--td-cmt); font-style: italic; }
+.td-fn { color: var(--td-fn); }
+.td-type { color: var(--td-type); }
+.td-num { color: var(--td-num); }
+.td-op { color: var(--td-op); }
+.td-punct { color: var(--td-punct); }
+.td-var { color: var(--td-var); }
+[data-diff-highlight][data-diff-side="del"] {
+    background-color: var(--td-inline-del-bg, rgba(215, 58, 73, 0.15));
+    border-radius: 2px;
+}
+[data-diff-highlight][data-diff-side="add"] {
+    background-color: var(--td-inline-add-bg, rgba(40, 167, 69, 0.15));
+    border-radius: 2px;
+}
+[data-diff-highlight]:not([data-diff-side]) {
+    background-color: var(--td-inline-bg, rgba(215, 58, 73, 0.15));
+    border-radius: 2px;
+}

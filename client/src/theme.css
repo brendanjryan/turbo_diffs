@@ -1,0 +1,49 @@
+/* =============================================================================
+ * Turbo Diffs Token Theme
+ *
+ * CSS custom properties for syntax highlighting token colors.
+ * Apply .turbo-diff-dark or .turbo-diff-light to a parent container.
+ * ============================================================================= */
+
+/* --- Dark theme (One Dark inspired) --- */
+.turbo-diff-dark {
+  --td-kw: #c678dd;     /* purple  - keywords      */
+  --td-str: #98c379;    /* green   - strings        */
+  --td-cmt: #5c6370;    /* gray    - comments       */
+  --td-fn: #61afef;     /* blue    - functions       */
+  --td-type: #e5c07b;   /* yellow  - types           */
+  --td-num: #d19a66;    /* orange  - numbers         */
+  --td-op: #56b6c2;     /* cyan    - operators       */
+  --td-punct: #abb2bf;  /* light gray - punctuation  */
+  --td-var: #e06c75;    /* red     - variables       */
+}
+
+/* --- Light theme (One Light inspired) --- */
+.turbo-diff-light {
+  --td-kw: #a626a4;     /* purple  - keywords      */
+  --td-str: #50a14f;    /* green   - strings        */
+  --td-cmt: #a0a1a7;    /* gray    - comments       */
+  --td-fn: #4078f2;     /* blue    - functions       */
+  --td-type: #c18401;   /* yellow  - types           */
+  --td-num: #986801;    /* orange  - numbers         */
+  --td-op: #0184bc;     /* cyan    - operators       */
+  --td-punct: #383a42;  /* dark gray - punctuation   */
+  --td-var: #e45649;    /* red     - variables       */
+}
+
+/* --- Token classes (apply the CSS custom property colors) --- */
+.td-kw    { color: var(--td-kw); }
+.td-str   { color: var(--td-str); }
+.td-cmt   { color: var(--td-cmt); }
+.td-fn    { color: var(--td-fn); }
+.td-type  { color: var(--td-type); }
+.td-num   { color: var(--td-num); }
+.td-op    { color: var(--td-op); }
+.td-punct { color: var(--td-punct); }
+.td-var   { color: var(--td-var); }
+
+/* --- Inline diff highlight --- */
+[data-diff-highlight] {
+  background-color: rgba(255, 255, 0, 0.2);
+  border-radius: 2px;
+}

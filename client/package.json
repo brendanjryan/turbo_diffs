@@ -1,0 +1,37 @@
+{
+  "name": "@turbo-diffs/client",
+  "version": "0.1.0",
+  "description": "TypeScript client for turbo_diffs binary wire format",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./worker": {
+      "types": "./dist/worker-decoder.d.ts",
+      "import": "./dist/worker-decoder.js",
+      "default": "./dist/worker-decoder.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/theme.css"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint ./src ./package.json",
+    "format": "biome format --write ./src ./package.json",
+    "check": "biome check --write ./src ./package.json",
+    "check:ci": "biome ci ./src ./package.json"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.10",
+    "typescript": "^5.4.0"
+  }
+}

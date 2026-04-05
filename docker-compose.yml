@@ -1,0 +1,57 @@
+# Full stack from repo root:
+#   docker compose up --build
+#
+# - Playground (Vite + hot reload via mounts): http://localhost:5173
+# - API: http://localhost:3000
+#
+# Static nginx build (same-origin /diff on :8080), optional:
+#   docker compose --profile static up --build
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+    volumes:
+      - ./server/src:/app/src
+      - ./server/Cargo.toml:/app/Cargo.toml
+      - ./server/Cargo.lock:/app/Cargo.lock
+      - ./server/benches:/app/benches
+      - server-target:/app/target
+
+  playground:
+    build:
+      context: .
+      dockerfile: playground/Dockerfile
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./playground/src:/app/playground/src
+      - ./playground/index.html:/app/playground/index.html
+      - ./playground/vite.config.ts:/app/playground/vite.config.ts
+      - ./client/src:/app/client/src
+    environment:
+      - VITE_TURBO_SERVER=http://localhost:3000
+    depends_on:
+      - server
+
+  playground-static:
+    profiles: ["static"]
+    build:
+      context: .
+      dockerfile: playground/Dockerfile
+      target: static
+      args:
+        VITE_TURBO_SERVER: ""
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+
+volumes:
+  server-target:

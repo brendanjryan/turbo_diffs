@@ -1,0 +1,18 @@
+{
+  "name": "turbo-diffs-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bunx --bun vite",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview"
+  },
+  "dependencies": {
+    "@pierre/diffs": "^1.1.10",
+    "@turbo-diffs/client": "file:../client"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "typescript": "^5.4.0"
+  }
+}

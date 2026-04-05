@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turbo Diffs Playground</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #fff;
+      color: #111;
+      font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    body {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 0.3rem;
+    }
+
+    body > p {
+      color: #666;
+      margin-bottom: 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      max-width: 740px;
+      text-wrap: pretty;
+    }
+
+    /* Example sections */
+    .example-section {
+      margin-bottom: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 0;
+    }
+
+    .example-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.4rem 0.75rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .example-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .example-badge {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    /* Panel layout */
+    .panel-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #ddd;
+      min-width: 0;
+    }
+
+    .panel:last-child {
+      border-right: none;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.75rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .panel-label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #111;
+    }
+
+    .panel-sublabel {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    .panel-content {
+      overflow: auto;
+      max-height: 500px;
+      min-height: 120px;
+      background: #fff;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    /* Metrics bar */
+    .metrics-bar {
+      padding: 0.4rem 0.75rem;
+      border-top: 1px solid #ddd;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .metrics-loading {
+      color: #999;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .metric-label {
+      color: #666;
+      min-width: 110px;
+    }
+
+    .metric-pill {
+      font-size: 0.8rem;
+      padding: 0;
+      border-radius: 0;
+      font-weight: 400;
+      background: none;
+      border: none;
+      color: #111;
+    }
+
+    .pill-faster {
+      background: none;
+      color: #111;
+      border: none;
+    }
+
+    .pill-slower {
+      background: none;
+      color: #111;
+      border: none;
+    }
+
+    .metric-sep {
+      color: #ccc;
+    }
+
+    .metric-speedup {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #111;
+    }
+
+    .metric-row-server .metric-label {
+      min-width: 110px;
+    }
+
+    .metric-server-detail {
+      font-size: 0.75rem;
+      color: #444;
+      font-weight: 400;
+    }
+
+    .metric-faster { color: #111; }
+    .metric-slower { color: #111; }
+
+    /* Turbo split view — aligned with Shiki FileDiff (old | new) */
+    .turbo-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 0;
+      align-items: start;
+    }
+
+    .turbo-split-half {
+      margin: 0;
+      padding: 0;
+      border-right: 1px solid #ddd;
+      min-width: 0;
+    }
+
+    .turbo-split-half:last-child {
+      border-right: none;
+    }
+
+    /* Turbo diff styling */
+    .turbo-diff-pre {
+      margin: 0;
+      padding: 0;
+      font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .turbo-line {
+      display: flex;
+      white-space: pre;
+      padding: 0 0.5rem;
+    }
+
+    .turbo-del {
+      background: #fee;
+    }
+
+    .turbo-add {
+      background: #efe;
+    }
+
+    .turbo-ctx {
+      background: transparent;
+    }
+
+    .turbo-gutter {
+      color: #bbb;
+      user-select: none;
+      padding-right: 0.75rem;
+      text-align: right;
+      min-width: 3.5rem;
+    }
+
+    .turbo-marker {
+      color: #bbb;
+      user-select: none;
+      padding-right: 0.5rem;
+      min-width: 1rem;
+    }
+
+    .turbo-del .turbo-marker { color: #c66; }
+    .turbo-add .turbo-marker { color: #6a6; }
+
+    .turbo-content {
+      flex: 1;
+    }
+
+    .turbo-inline-change {
+      background: #ffd;
+      border-radius: 0;
+    }
+
+    [data-diff-highlight] {
+      background: #ffd;
+      border-radius: 0;
+    }
+
+    /* Token colors — muted */
+    .td-kw    { color: #7c4dff; }
+    .td-str   { color: #2e7d32; }
+    .td-cmt   { color: #999; font-style: italic; }
+    .td-fn    { color: #1565c0; }
+    .td-type  { color: #6a1b9a; }
+    .td-num   { color: #e65100; }
+    .td-op    { color: #555; }
+    .td-punct { color: #888; }
+    .td-var   { color: #111; }
+
+    .turbo-fallback {
+      padding: 0.75rem;
+      color: #999;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    /* Error state */
+    .global-error {
+      padding: 0.75rem;
+      margin: 0.75rem 0;
+      background: #fff;
+      border: 1px solid #ddd;
+      color: #c00;
+      font-size: 0.8rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .panel-row {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+      }
+      .panel:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Turbo Diffs Playground</h1>
+  <p>Comparing Shiki (client-side) vs Turbo (server-streamed) highlighting</p>
+  <div id="app"></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

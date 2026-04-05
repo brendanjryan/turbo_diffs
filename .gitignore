@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+.DS_Store
+*.swp
+*.swo
+*.log
+.env
+.vscode/
+.idea/
